@@ -3,214 +3,345 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مركز الدعم والمساعدة — TifouUU -ipt'dz</title>
+  <title>الدعم والمساعدة — TifouUU -ipt'dz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f131b;
-      --card: #1a202e;
-      --border: rgba(255, 255, 255, 0.1);
-      --cyan: #00d2ff;
-      --gold: #f59e0b;
-      --text: #f0f4f8;
-      --muted: #94a3b8;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --brand: #0f172a;
+      --accent: #0284c7;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: radial-gradient(circle at top, #182235, var(--bg) 60%);
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
-      padding: 32px 18px 64px;
+      line-height: 1.75;
     }
-    .wrap { max-width: 920px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 32px; }
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(0, 210, 255, 0.12);
-      border: 1px solid rgba(0, 210, 255, 0.35);
-      color: var(--cyan);
+    nav {
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
       font-weight: 800;
-      font-size: 13px;
-      margin-bottom: 12px;
+      font-size: 17px;
     }
-    h1 { margin: 0 0 10px; font-size: 30px; }
-    .lead { color: var(--muted); max-width: 640px; margin: 0 auto; font-size: 15px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-    }
-    .card h2 { margin: 0 0 10px; font-size: 18px; color: #fff; }
-    .card p, .card li { color: #cbd5e1; font-size: 14px; }
-    .card ul { padding-right: 18px; margin: 8px 0 0; }
-    .code-pill {
-      display: inline-block;
-      background: rgba(245, 158, 11, 0.15);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fcd34d;
-      font-weight: 900;
-      padding: 2px 10px;
+    .brand img {
+      width: 34px;
+      height: 34px;
       border-radius: 8px;
-      font-family: monospace;
-      font-size: 15px;
+      object-fit: cover;
     }
-    .btn {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 11px 20px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #00d2ff, #6a5acd);
-      color: #fff;
-      font-weight: 800;
+    .nav-links {
+      display: flex;
+      gap: 20px;
       font-size: 14px;
+      font-weight: 600;
+    }
+    .nav-links a {
+      color: var(--muted);
       text-decoration: none;
     }
-    .btn-gold { background: linear-gradient(135deg, #f59e0b, #ef4444); }
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--border);
+    .nav-links a:hover, .nav-links a.active {
       color: var(--text);
     }
-    section { margin-top: 28px; }
-    details {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
-      margin-bottom: 10px;
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
     }
-    summary { cursor: pointer; font-weight: 800; font-size: 15px; color: #fff; }
-    details p { margin: 10px 0 0; color: #cbd5e1; font-size: 14px; }
-    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 14px; }
-    .plan {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      text-align: center;
+    .hero {
+      max-width: 680px;
+      margin-bottom: 44px;
     }
-    .price { font-size: 22px; font-weight: 900; color: var(--cyan); margin: 6px 0; }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 44px 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .card ol {
+      margin: 0;
+      padding-right: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .card li { margin-bottom: 6px; }
+    .code {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .link-btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      background: var(--brand);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .link-btn:hover { background: #1e293b; }
+    .link-btn.secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .link-btn.secondary:hover { background: var(--surface); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: right;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--muted);
+      font-weight: 700;
+      background: var(--surface);
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+      list-style: none;
+    }
+    .faq-item p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .contact-box {
+      margin-top: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
     footer {
-      margin-top: 40px;
-      padding-top: 20px;
       border-top: 1px solid var(--border);
+      padding: 24px 20px;
       text-align: center;
       color: var(--muted);
       font-size: 13px;
     }
-    footer a { color: var(--cyan); text-decoration: none; margin: 0 10px; font-weight: 700; }
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      margin: 0 10px;
+    }
+    footer a:hover { color: var(--text); }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <span class="badge">TifouUU -ipt'dz • مركز الدعم الرسمي</span>
-      <h1>الدعم الفني والمساعدة</h1>
-      <p class="lead">
-        دليلك الكامل لتثبيت وتشغيل تطبيق TifouUU -ipt'dz على التلفاز الذكي، هواتف الأندرويد، والآيفون، وتفعيل أكواد التجربة المجانية واشتراكات ClickStore DZ VIP.
-      </p>
-    </header>
-
-    <section>
-      <div class="grid">
-        <div class="card">
-          <h2>📺 تثبيت نسخة التلفاز (Android TV)</h2>
-          <ul>
-            <li>افتح تطبيق <strong>Downloader</strong> على التلفاز.</li>
-            <li>أدخل الكود الرسمي: <span class="code-pill">6616775</span></li>
-            <li>اضغط <strong>Go</strong> ثم ثبّت ملف <strong>TifouUU-TV.apk</strong>.</li>
-          </ul>
-          <a class="btn btn-gold" href="./TifouUU-TV.apk">تحميل مباشر للتلفاز</a>
-        </div>
-
-        <div class="card">
-          <h2>📱 تثبيت نسخة هاتف الأندرويد</h2>
-          <ul>
-            <li>حمّل ملف <strong>TifouUU-iptdz.apk</strong> مباشرة.</li>
-            <li>فعّل خيار التثبيت من مصادر غير معروفة عند الطلب.</li>
-            <li>افتح التطبيق وأدخل كود التفعيل الخاص بك.</li>
-          </ul>
-          <a class="btn" href="./TifouUU-iptdz.apk">تحميل مباشر للهاتف</a>
-        </div>
-
-        <div class="card">
-          <h2>🍎 تشغيل نسخة الآيفون (iOS)</h2>
-          <ul>
-            <li>افتح رابط الآيفون في متصفح <strong>Safari</strong>.</li>
-            <li>اضغط زر <strong>مشاركة (Share)</strong> ثم <strong>إضافة إلى الشاشة الرئيسية</strong>.</li>
-            <li>يعمل بنفس نظام الأكواد بدون الحاجة لـ App Store.</li>
-          </ul>
-          <a class="btn" href="https://tifouuu-ios.latifeyazid0.workers.dev" target="_blank" rel="noopener">فتح نسخة الآيفون</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>👑 باقات التفعيل والاشتراكات (ClickStore DZ)</h2>
-      <p>
-        التطبيق محمي بنظام الأكواد. يمكنك طلب <strong>كود تجربة مجانية 7 أيام</strong> (يشمل 10 قنوات تجريبية وعينتين VOD)، أو الترقية إلى اشتراك VIP المدفوع لفتح <strong>+10,000 قناة عالمية ورياضية</strong> ومكتبة الأفلام والمسلسلات كاملة. الدفع عبر <strong>BaridiMob • CCP</strong>.
-      </p>
-      <div class="plans">
-        <div class="plan">
-          <div>اشتراك شهري VIP</div>
-          <div class="price">590 دج</div>
-          <div style="font-size:12px;color:#94a3b8;">جهاز واحد • كل الباقات</div>
-        </div>
-        <div class="plan">
-          <div>اشتراك 3 أشهر VIP</div>
-          <div class="price">1,390 دج</div>
-          <div style="font-size:12px;color:#94a3b8;">جهاز واحد • كل الباقات</div>
-        </div>
-        <div class="plan">
-          <div>اشتراك سنوي VIP</div>
-          <div class="price">2,590 دج</div>
-          <div style="font-size:12px;color:#94a3b8;">جهاز واحد • كل الباقات</div>
-        </div>
-        <div class="plan">
-          <div>باقة العائلة السنوية</div>
-          <div class="price">3,990 دج</div>
-          <div style="font-size:12px;color:#94a3b8;">جهازين معاً (تلفاز + هاتف)</div>
-        </div>
-      </div>
-      <div style="margin-top:16px;">
-        <a class="btn" href="https://clickstore-dz.web.app/" target="_blank" rel="noopener">زيارة متجر ClickStore DZ</a>
-        <a class="btn btn-outline" href="./index.html" style="margin-right:8px;">صفحة التحميل الرئيسية</a>
-      </div>
-    </section>
-
-    <section>
-      <h2 style="margin-bottom:14px;">❓ الأسئلة الشائعة (FAQ)</h2>
-      <details>
-        <summary>كيف أحصل على كود التجربة المجانية 7 أيام؟</summary>
-        <p>يمكنك طلب كود التجربة المجانية مباشرة عبر زر الواتساب الموجود داخل شاشة التفعيل في التطبيق أو عبر متجر ClickStore DZ.</p>
-      </details>
-      <details>
-        <summary>لماذا تظهر رسالة "الحد الأقصى للأجهزة" (DEVICE_LIMIT_REACHED)؟</summary>
-        <p>كل كود فردي مخصّص لجهاز واحد فقط (تلفاز أو هاتف). إذا كنت ترغب في تشغيل التطبيق على التلفاز والهاتف معاً بنفس الكود، اختر باقة العائلة (جهازين).</p>
-      </details>
-      <details>
-        <summary>لماذا الباقات العالمية مقفلة في التجربة المجانية؟</summary>
-        <p>فترة الـ 7 أيام المجانية مخصّصة لاختبار جودة واستقرار التطبيق بـ 10 قنوات تجريبية. بمجرد تفعيل الاشتراك الشهري (590 دج) أو السنوي تُفتح جميع الباقات العالمية (+10,000 قناة) تلقائياً.</p>
-      </details>
-      <details>
-        <summary>ماذا أفعل إذا ظهر خطأ في التوقيع عند التفعيل؟</summary>
-        <p>تأكد من تفعيل "ضبط التاريخ والوقت تلقائياً" في إعدادات جهازك، وتأكد أنك تستخدم أحدث نسخة (v3.6) من صفحة التحميل الرسمية.</p>
-      </details>
-    </section>
-
-    <footer>
-      <div>© 2026 TifouUU -ipt'dz • ClickStore DZ</div>
-      <div style="margin-top:8px;">
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./tifou-logo.png" alt="TifouUU" />
+        <span>TifouUU -ipt'dz</span>
+      </a>
+      <div class="nav-links">
         <a href="./index.html">التحميل</a>
-        <a href="./support.html">الدعم الفني</a>
-        <a href="./privacy.html">سياسة الخصوصية</a>
+        <a href="./support.html" class="active">الدعم</a>
+        <a href="./privacy.html">الخصوصية</a>
       </div>
-    </footer>
-  </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <h1>مركز الدعم والمساعدة</h1>
+      <p>
+        كل ما تحتاجه لتثبيت تطبيق TifouUU -ipt'dz على التلفاز والهاتف، وتفعيل كود التجربة أو الاشتراك، وحل المشاكل الشائعة.
+      </p>
+    </div>
+
+    <h2 class="section-title">التثبيت حسب الجهاز</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>التلفاز الذكي (Android TV)</h3>
+        <ol>
+          <li>افتح تطبيق Downloader على التلفاز.</li>
+          <li>أدخل الكود <span class="code">6616775</span> واضغط Go.</li>
+          <li>ثبّت ملف TifouUU-TV.apk ثم أدخل كود التفعيل.</li>
+        </ol>
+        <a class="link-btn" href="./TifouUU-TV.apk">تحميل نسخة التلفاز</a>
+      </div>
+
+      <div class="card">
+        <h3>هواتف الأندرويد</h3>
+        <ol>
+          <li>حمّل ملف التطبيق من الزر أدناه.</li>
+          <li>اسمح بالتثبيت من هذا المصدر عند ظهور التنبيه.</li>
+          <li>افتح التطبيق وأدخل الكود الخاص بك.</li>
+        </ol>
+        <a class="link-btn" href="./TifouUU-iptdz.apk">تحميل نسخة الأندرويد</a>
+      </div>
+
+      <div class="card">
+        <h3>أجهزة الآيفون (iOS)</h3>
+        <ol>
+          <li>افتح رابط التطبيق في متصفح Safari.</li>
+          <li>اضغط على زر المشاركة ثم "إضافة إلى الشاشة الرئيسية".</li>
+          <li>افتح الأيقونة وأدخل كود التفعيل مباشرة.</li>
+        </ol>
+        <a class="link-btn secondary" href="https://tifouuu-ios.latifeyazid0.workers.dev" target="_blank" rel="noopener">فتح نسخة الآيفون</a>
+      </div>
+    </div>
+
+    <h2 class="section-title">الاشتراكات والباقات</h2>
+    <p style="color: var(--muted); font-size: 14px; margin-top: 0;">
+      تتوفر تجربة مجانية لمدة 7 أيام (10 قنوات تجريبية) قبل الاشتراك. التفعيل يتم عبر متجر ClickStore DZ والدفع متاح بـ BaridiMob وCCP.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>الباقة</th>
+          <th>المدة</th>
+          <th>الأجهزة</th>
+          <th>السعر</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>تجربة مجانية</td>
+          <td>7 أيام</td>
+          <td>جهاز واحد</td>
+          <td>مجاني</td>
+        </tr>
+        <tr>
+          <td>اشتراك شهري VIP</td>
+          <td>30 يوماً</td>
+          <td>جهاز واحد</td>
+          <td>590 دج</td>
+        </tr>
+        <tr>
+          <td>اشتراك 3 أشهر VIP</td>
+          <td>90 يوماً</td>
+          <td>جهاز واحد</td>
+          <td>1,390 دج</td>
+        </tr>
+        <tr>
+          <td>اشتراك سنوي VIP</td>
+          <td>365 يوماً</td>
+          <td>جهاز واحد</td>
+          <td>2,590 دج</td>
+        </tr>
+        <tr>
+          <td>باقة العائلة السنوية</td>
+          <td>365 يوماً</td>
+          <td>جهازان معاً</td>
+          <td>3,990 دج</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="section-title">الأسئلة الشائعة</h2>
+    <details class="faq-item">
+      <summary>كيف أتحصل على كود التفعيل؟</summary>
+      <p>يمكنك طلب كود التجربة المجانية أو الاشتراك الشهري مباشرة من خلال متجر ClickStore DZ أو عبر زر الواتساب داخل شاشة التفعيل في التطبيق.</p>
+    </details>
+    <details class="faq-item">
+      <summary>لماذا يرفض التطبيق الكود على جهاز ثانٍ؟</summary>
+      <p>الأكواد الفردية مرتبطة بجهاز واحد فقط لحماية الحساب. إذا كنت تستخدم التلفاز والهاتف معاً، يُنصح بباقة العائلة التي تدعم جهازين.</p>
+    </details>
+    <details class="faq-item">
+      <summary>لماذا تظهر 10 قنوات فقط في التجربة المجانية؟</summary>
+      <p>النسخة التجريبية مخصصة لاختبار جودة التشغيل واستقرار التطبيق. الباقات العالمية الكاملة (+10,000 قناة) تُفتح تلقائياً عند تفعيل الاشتراك الشهري أو السنوي.</p>
+    </details>
+    <details class="faq-item">
+      <summary>ظهرت رسالة خطأ في التوقيع عند إدخال الكود، ما الحل؟</summary>
+      <p>تأكد من تفعيل "ضبط التاريخ والوقت تلقائياً" في إعدادات الهاتف أو التلفاز، وتأكد من تثبيت آخر إصدار (v3.6) من صفحة التحميل.</p>
+    </details>
+
+    <div class="contact-box">
+      <div>
+        <div style="font-weight: 800; font-size: 16px;">هل تحتاج مساعدة إضافية؟</div>
+        <div style="color: var(--muted); font-size: 14px;">فريق ClickStore DZ جاهز للرد على استفساراتك وتفعيل اشتراكك.</div>
+      </div>
+      <a class="link-btn" href="https://clickstore-dz.web.app/" target="_blank" rel="noopener" style="margin-top: 0;">التواصل عبر ClickStore DZ</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>TifouUU -ipt'dz — ClickStore DZ</div>
+    <div style="margin-top: 6px;">
+      <a href="./index.html">التحميل</a>
+      <a href="./support.html">الدعم</a>
+      <a href="./privacy.html">سياسة الخصوصية</a>
+    </div>
+  </footer>
 </body>
 </html>
