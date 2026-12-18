@@ -3,73 +3,82 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TifouUU -ipt'dz — خدمة IPTV الاحترافية بدقة 4K في الجزائر</title>
+  <title>TifouUU -ipt'dz — منصة البث المباشر والرياضة 4K (v3.9)</title>
   <link rel="icon" type="image/png" href="./tifou-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0e14;
-      --bg-alt: #111622;
-      --card: #151b29;
+      --bg: #07090e;
+      --bg-alt: #0c1018;
+      --card: rgba(17, 23, 36, 0.72);
+      --card-solid: #111724;
       --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(255, 255, 255, 0.18);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --gold: #eab308;
-      --gold-dark: #ca8a04;
-      --accent: #0ea5e9;
+      --primary: #e11d48;
+      --primary-hover: #be123c;
+      --cyan: #06b6d4;
+      --gold: #f59e0b;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: "Cairo", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(900px 480px at 85% -5%, rgba(225, 29, 72, 0.14), transparent 60%),
+        radial-gradient(760px 420px at 12% 10%, rgba(6, 182, 212, 0.10), transparent 60%),
+        var(--bg);
       color: var(--text);
       line-height: 1.7;
+      overflow-x: hidden;
     }
     .container {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 20px;
     }
+
     /* Navbar */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 14, 20, 0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(7, 9, 14, 0.82);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 72px;
+      height: 74px;
       gap: 16px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       text-decoration: none;
       color: #fff;
       font-weight: 900;
-      font-size: 19px;
+      font-size: 20px;
+      letter-spacing: -0.3px;
     }
     .brand img {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
       object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.14);
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 26px;
       font-size: 14px;
       font-weight: 700;
     }
@@ -79,89 +88,129 @@
       transition: color 0.15s;
     }
     .nav-links a:hover { color: #fff; }
+
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 22px;
-      border-radius: 10px;
+      padding: 12px 24px;
+      border-radius: 12px;
       font-weight: 800;
       font-size: 14px;
       text-decoration: none;
-      transition: transform 0.15s, opacity 0.15s, background 0.15s;
+      transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
       cursor: pointer;
       border: none;
     }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-gold {
-      background: var(--gold);
-      color: #0b0e14;
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #fb7185);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.28);
     }
-    .btn-gold:hover { background: #facc15; }
-    .btn-outline {
-      background: transparent;
+    .btn-primary:hover { background: linear-gradient(135deg, var(--primary-hover), var(--primary)); }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.06);
       color: #fff;
       border: 1px solid var(--border-strong);
+      backdrop-filter: blur(8px);
     }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.06); }
-    .btn-dark {
-      background: #1e293b;
-      color: #fff;
-      border: 1px solid var(--border-strong);
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.11); }
+    .btn-cyan {
+      background: rgba(6, 182, 212, 0.14);
+      color: #67e8f9;
+      border: 1px solid rgba(6, 182, 212, 0.35);
     }
-    .btn-dark:hover { background: #334155; }
+    .btn-cyan:hover { background: rgba(6, 182, 212, 0.22); }
 
     /* Hero */
     .hero {
-      padding: 76px 0 64px;
-      background: radial-gradient(ellipse at top, rgba(234, 179, 8, 0.09), transparent 58%);
+      padding: 78px 0 56px;
       text-align: center;
     }
     .eyebrow {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gold);
-      border: 1px solid rgba(234, 179, 8, 0.35);
-      background: rgba(234, 179, 8, 0.08);
-      padding: 4px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 16px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      background: rgba(225, 29, 72, 0.12);
+      border: 1px solid rgba(225, 29, 72, 0.32);
+      color: #fda4af;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fb7185;
+      box-shadow: 0 0 10px #fb7185;
     }
     .hero h1 {
-      margin: 0 auto 16px;
-      max-width: 780px;
-      font-size: clamp(30px, 5vw, 48px);
+      margin: 0 auto 18px;
+      max-width: 800px;
+      font-size: clamp(32px, 5vw, 54px);
       font-weight: 900;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
+      line-height: 1.18;
+      letter-spacing: -0.5px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #ffffff, #fda4af, #67e8f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .hero p {
-      margin: 0 auto 28px;
-      max-width: 640px;
+      margin: 0 auto 30px;
+      max-width: 650px;
       color: var(--muted);
       font-size: 16px;
     }
     .hero-actions {
       display: flex;
-      flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 42px;
+    }
+
+    /* Device Strip */
+    .devices-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 44px;
     }
+    .device-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    /* Stats */
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      border-top: 1px solid var(--border);
-      padding-top: 32px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
     }
     .stat {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      backdrop-filter: blur(10px);
     }
     .stat strong {
       display: block;
@@ -175,16 +224,19 @@
     }
 
     /* Sections */
-    section { padding: 72px 0; }
-    .alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    section { padding: 68px 0; }
+    section.alt {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
     .sec-head {
       text-align: center;
-      max-width: 640px;
-      margin: 0 auto 40px;
+      margin-bottom: 42px;
     }
     .sec-head h2 {
       margin: 0 0 8px;
-      font-size: 28px;
+      font-size: clamp(24px, 3.2vw, 34px);
       font-weight: 900;
     }
     .sec-head p {
@@ -193,116 +245,154 @@
       font-size: 15px;
     }
 
-    /* Pricing */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-      gap: 18px;
-    }
-    .plan {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-    }
-    .plan.featured {
-      border-color: var(--gold);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-    .plan-tag {
-      position: absolute;
-      top: -12px;
-      left: 20px;
-      background: var(--gold);
-      color: #0b0e14;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .plan h3 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
-    .plan-sub { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
-    .plan-price {
-      font-size: 32px;
-      font-weight: 900;
-      color: #fff;
-      margin-bottom: 18px;
-    }
-    .plan-price small { font-size: 14px; font-weight: 600; color: var(--muted); }
-    .plan ul {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 22px;
-      font-size: 13.5px;
-      color: #cbd5e1;
-    }
-    .plan li {
-      padding: 6px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
-    .plan li:last-child { border-bottom: none; }
-    .pay-note {
-      text-align: center;
-      margin-top: 24px;
-      color: var(--muted);
-      font-size: 13.5px;
-    }
-
-    /* Downloads */
+    /* Download Cards */
     .dl-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
     }
     .dl-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 18px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.2s, transform 0.2s;
     }
-    .dl-card h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; }
-    .dl-card p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+    .dl-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-3px);
+    }
+    .dl-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.14);
+      color: #67e8f9;
+      margin-bottom: 10px;
+    }
+    .dl-card h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      font-weight: 900;
+    }
+    .dl-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
     .dl-code {
       display: inline-block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      background: rgba(234, 179, 8, 0.14);
-      color: #fde047;
-      border: 1px solid rgba(234, 179, 8, 0.35);
-      padding: 2px 10px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      padding: 2px 8px;
       border-radius: 6px;
+      font-family: monospace;
       font-weight: 800;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .plan {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      backdrop-filter: blur(12px);
+    }
+    .plan.featured {
+      border-color: rgba(225, 29, 72, 0.55);
+      background: linear-gradient(180deg, rgba(225, 29, 72, 0.10), rgba(17, 23, 36, 0.9));
+      box-shadow: 0 12px 32px rgba(225, 29, 72, 0.15);
+    }
+    .plan-badge {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+    .plan h3 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+    .plan-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .price { font-size: 32px; font-weight: 900; margin-bottom: 16px; }
+    .price small { font-size: 14px; color: var(--muted); font-weight: 700; }
+    .plan ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+      display: grid;
+      gap: 8px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+      flex: 1;
+    }
+    .plan ul li::before {
+      content: "✓ ";
+      color: #67e8f9;
+      font-weight: 900;
+    }
+    .pay-note {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .promo-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fcd34d;
+      font-weight: 800;
+      font-size: 13px;
     }
 
     /* Features */
     .feat-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
     }
     .feat {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 22px;
     }
-    .feat h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; color: #fff; }
+    .feat h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; color: #fff; }
     .feat p { margin: 0; font-size: 14px; color: var(--muted); }
 
     /* FAQ */
-    .faq-list { max-width: 780px; margin: 0 auto; }
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
     details {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 16px 20px;
-      margin-bottom: 12px;
     }
     summary {
       cursor: pointer;
@@ -319,7 +409,7 @@
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 36px 20px;
+      padding: 32px 0;
       text-align: center;
       color: var(--muted);
       font-size: 13px;
@@ -328,18 +418,24 @@
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 18px;
-      margin-bottom: 14px;
+      gap: 20px;
+      margin-bottom: 12px;
     }
     .footer-links a {
-      color: #cbd5e1;
+      color: var(--muted);
       text-decoration: none;
       font-weight: 700;
     }
-    .footer-links a:hover { color: var(--gold); }
+    .footer-links a:hover { color: #fff; }
 
-    @media (max-width: 720px) {
+    @media (max-width: 960px) {
+      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+      .dl-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
       .nav-links { display: none; }
+      .pricing-grid, .feat-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -347,35 +443,45 @@
   <header>
     <div class="container nav">
       <a class="brand" href="./index.html">
-        <img src="./tifou-logo.png" alt="TifouUU" />
+        <img src="./tifou-logo.png" alt="TifouUU -ipt'dz" />
         <span>TifouUU -ipt'dz</span>
       </a>
       <nav class="nav-links">
-        <a href="#pricing">الباقات والأسعار</a>
-        <a href="#download">التحميل</a>
+        <a href="#download">التحميل v3.9</a>
+        <a href="#pricing">الباقات</a>
         <a href="#features">المميزات</a>
         <a href="#faq">الأسئلة الشائعة</a>
         <a href="./support.html">الدعم الفني</a>
       </nav>
-      <a class="btn btn-gold" href="https://clickstore-dz.web.app/" target="_blank" rel="noopener">تجربة 7 أيام مجاناً</a>
+      <a class="btn btn-primary" href="#download">تحميل v3.9</a>
     </div>
   </header>
 
   <section class="hero">
     <div class="container">
-      <div class="eyebrow">الإصدار الرسمي v3.9 • يعمل على التلفاز والأندرويد والآيفون</div>
-      <h1>منصة البث المباشر والرياضة بدقة 4K بدون تقطيع</h1>
+      <div class="eyebrow">
+        <span class="dot-live"></span>
+        الإصدار الرسمي v3.9 • بث مباشر ومباريات بدقة 4K
+      </div>
+      <h1>تجربة بث سينمائية ورياضية <span>بدون تقطيع</span></h1>
       <p>
-        استمتع بأكثر من 10,000 قناة عالمية ورياضية، وأحدث الأفلام والمسلسلات عبر تطبيق TifouUU -ipt'dz المصمّم خصيصاً للعمل بسلاسة على التلفاز الذكي والهاتف مع نظام حماية بالأكواد وتبديل تلقائي للسيرفرات.
+        شاهد أكثر من 10,000 قناة عالمية ورياضية، وأحدث الأفلام والمسلسلات، مع محرك مباريات اليوم المباشرة والنتائج الحية عبر تطبيق TifouUU -ipt'dz المصمم للتلفاز الذكي والهاتف والآيفون.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="#pricing">استعراض الباقات والاشتراك</a>
-        <a class="btn btn-outline" href="#download">تحميل التطبيق (v3.9)</a>
+        <a class="btn btn-primary" href="#download">تحميل التطبيق (v3.9)</a>
+        <a class="btn btn-glass" href="#pricing">استعراض الباقات</a>
+      </div>
+
+      <div class="devices-strip">
+        <div class="device-pill">📺 Android TV &amp; Google TV</div>
+        <div class="device-pill">📱 هواتف الأندرويد</div>
+        <div class="device-pill">🍎 iPhone &amp; iPad (Safari PWA)</div>
+        <div class="device-pill">🔥 Fire TV &amp; TV Box</div>
       </div>
 
       <div class="stats">
         <div class="stat">
-          <strong>+10,000</strong>
+          <strong>10,000+</strong>
           <span>قناة مباشرة عالمية ورياضية</span>
         </div>
         <div class="stat">
@@ -394,87 +500,7 @@
     </div>
   </section>
 
-  <section id="pricing" class="alt">
-    <div class="container">
-      <div class="sec-head">
-        <h2>باقات الاشتراك (ClickStore DZ VIP)</h2>
-        <p>اختر الباقة المناسبة لك واستمتع بفتح جميع الباقات العالمية الكبرى والقنوات الرياضية ومكتبة الأفلام فوراً.</p>
-      </div>
-
-      <div class="pricing-grid">
-        <div class="plan">
-          <div>
-            <h3>اشتراك شهري</h3>
-            <div class="plan-sub">تفعيل فوري • جهاز واحد</div>
-            <div class="plan-price">590 <small>دج / شهر</small></div>
-            <ul>
-              <li>فتح +10,000 قناة عالمية ورياضية</li>
-              <li>مكتبة الأفلام والمسلسلات الكاملة</li>
-              <li>جودة 4K / FHD / HD</li>
-              <li>تبديل تلقائي للسيرفرات</li>
-              <li>دعم فني عبر واتساب</li>
-            </ul>
-          </div>
-          <a class="btn btn-dark" href="https://clickstore-dz.web.app/" target="_blank" rel="noopener">اطلب الباقة الآن</a>
-        </div>
-
-        <div class="plan">
-          <div>
-            <h3>اشتراك 3 أشهر</h3>
-            <div class="plan-sub">وفر أكثر • جهاز واحد</div>
-            <div class="plan-price">1,390 <small>دج / 3 أشهر</small></div>
-            <ul>
-              <li>فتح +10,000 قناة عالمية ورياضية</li>
-              <li>مكتبة الأفلام والمسلسلات الكاملة</li>
-              <li>تحديثات يومية للقنوات</li>
-              <li>تقنية Anti-Freeze وقت المباريات</li>
-              <li>دعم فني عبر واتساب</li>
-            </ul>
-          </div>
-          <a class="btn btn-dark" href="https://clickstore-dz.web.app/" target="_blank" rel="noopener">اطلب الباقة الآن</a>
-        </div>
-
-        <div class="plan featured">
-          <div class="plan-tag">الأكثر طلباً</div>
-          <div>
-            <h3>اشتراك سنوي VIP</h3>
-            <div class="plan-sub">أفضل قيمة • جهاز واحد</div>
-            <div class="plan-price">2,590 <small>دج / سنة</small></div>
-            <ul>
-              <li>فتح +10,000 قناة عالمية ورياضية</li>
-              <li>مكتبة الأفلام والمسلسلات الكاملة</li>
-              <li>جودة 4K فائقة وصوت نقي</li>
-              <li>تبديل تلقائي للسيرفرات</li>
-              <li>أولوية في الدعم الفني والتحديثات</li>
-            </ul>
-          </div>
-          <a class="btn btn-gold" href="https://clickstore-dz.web.app/" target="_blank" rel="noopener">اشترك الآن</a>
-        </div>
-
-        <div class="plan">
-          <div>
-            <h3>باقة العائلة السنوية</h3>
-            <div class="plan-sub">جهازان معاً (تلفاز + هاتف)</div>
-            <div class="plan-price">3,990 <small>دج / سنة</small></div>
-            <ul>
-              <li>تشغيل جهازين في نفس الوقت</li>
-              <li>فتح +10,000 قناة عالمية ورياضية</li>
-              <li>مكتبة الأفلام والمسلسلات الكاملة</li>
-              <li>توافق كامل مع TV وAndroid وiOS</li>
-              <li>أولوية قصوى في الدعم الفني</li>
-            </ul>
-          </div>
-          <a class="btn btn-dark" href="https://clickstore-dz.web.app/" target="_blank" rel="noopener">اطلب باقة العائلة</a>
-        </div>
-      </div>
-
-      <div class="pay-note">
-        طرق الدفع المتوفرة في الجزائر: <strong>BaridiMob • CCP • الدفع عبر ClickStore DZ</strong> — التفعيل فوري بعد تأكيد الطلب.
-      </div>
-    </div>
-  </section>
-
-  <section id="download">
+  <section id="download" class="alt">
     <div class="container">
       <div class="sec-head">
         <h2>تحميل التطبيق الرسمي (v3.9)</h2>
@@ -484,33 +510,106 @@
       <div class="dl-grid">
         <div class="dl-card">
           <div>
+            <span class="dl-tag">Android TV / Fire TV</span>
             <h3>نسخة التلفاز (TifouUU TV)</h3>
             <p>
-              مصمّمة خصيصاً لأجهزة Android TV وFire TV وBlueStacks بواجهة 10-foot للريموت ومحرك LibVLC. كود Downloader: <span class="dl-code">6616775</span>
+              مصمّمة خصيصاً لأجهزة Android TV وFire TV وBlueStacks بواجهة مريحة للريموت ومحرك LibVLC. كود Downloader: <span class="dl-code">6616775</span>
             </p>
           </div>
-          <a class="btn btn-gold" href="./TifouUU-TV.apk">تحميل TifouUU-TV.apk</a>
+          <a class="btn btn-primary" href="./TifouUU-TV.apk">تحميل TifouUU-TV.apk</a>
         </div>
 
         <div class="dl-card">
           <div>
-            <h3>نسخة هاتف الأندرويد (Mobile)</h3>
+            <span class="dl-tag">Android Mobile</span>
+            <h3>نسخة هاتف الأندرويد</h3>
             <p>
-              واجهة خفيفة وسلسة للهواتف والأجهزة اللوحية مع دعم البحث السريع، المفضلة، وتبديل السيرفرات بضغطة زر.
+              واجهة خفيفة وسلسة للهواتف والأجهزة اللوحية مع دعم البحث السريع، جدول مباريات اليوم، وتبديل السيرفرات بضغطة زر.
             </p>
           </div>
-          <a class="btn btn-dark" href="./TifouUU-iptdz.apk">تحميل TifouUU-iptdz.apk</a>
+          <a class="btn btn-glass" href="./TifouUU-iptdz.apk">تحميل TifouUU-iptdz.apk</a>
         </div>
 
         <div class="dl-card">
           <div>
-            <h3>نسخة الآيفون (iOS Safari)</h3>
+            <span class="dl-tag">iOS / iPadOS</span>
+            <h3>نسخة الآيفون (Safari PWA)</h3>
             <p>
               تعمل مباشرة على الآيفون والآيباد بدون App Store عبر Safari (إضافة إلى الشاشة الرئيسية) وبنفس نظام الأكواد.
             </p>
           </div>
-          <a class="btn btn-outline" href="https://tifouuu-ios.latifeyazid0.workers.dev" target="_blank" rel="noopener">فتح نسخة الآيفون</a>
+          <a class="btn btn-cyan" href="https://tifouuu-ios.latifeyazid0.workers.dev" target="_blank" rel="noopener">فتح نسخة الآيفون</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <h2>باقات الاشتراك TifouUU VIP</h2>
+        <p>اختر الباقة المناسبة لك واستمتع بفتح جميع الباقات العالمية الكبرى والقنوات الرياضية ومكتبة الأفلام فوراً.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="plan">
+          <h3>اشتراك شهري</h3>
+          <div class="plan-sub">صالح لمدة 30 يوماً</div>
+          <div class="price">590 <small>دج</small></div>
+          <ul>
+            <li>أكثر من 10,000 قناة HD و 4K</li>
+            <li>القنوات الرياضية الكبرى</li>
+            <li>مكتبة الأفلام والمسلسلات</li>
+            <li>جهاز واحد (تلفاز أو هاتف)</li>
+          </ul>
+          <a class="btn btn-glass" href="./support.html">طلب الاشتراك</a>
+        </div>
+
+        <div class="plan">
+          <h3>اشتراك 3 أشهر</h3>
+          <div class="plan-sub">صالح لمدة 90 يوماً</div>
+          <div class="price">1,500 <small>دج</small></div>
+          <ul>
+            <li>أكثر من 10,000 قناة HD و 4K</li>
+            <li>ثبات عالٍ وقت المباريات</li>
+            <li>تبديل تلقائي للسيرفرات</li>
+            <li>دعم فني متواصل</li>
+          </ul>
+          <a class="btn btn-glass" href="./support.html">طلب الاشتراك</a>
+        </div>
+
+        <div class="plan featured">
+          <div class="plan-badge">الأكثر طلباً</div>
+          <h3>اشتراك سنوي VIP</h3>
+          <div class="plan-sub">صالح لمدة 12 شهراً</div>
+          <div class="price">4,500 <small>دج</small></div>
+          <ul>
+            <li>فتح كامل جميع الباقات العالمية</li>
+            <li>أولوية على سيرفرات VIP السريعة</li>
+            <li>تحديثات تلقائية للقنوات والأفلام</li>
+            <li>دعم فني مباشر</li>
+          </ul>
+          <a class="btn btn-primary" href="./support.html">اشترك الآن</a>
+        </div>
+
+        <div class="plan">
+          <h3>باقة العائلة السنوية</h3>
+          <div class="plan-sub">جهازان في نفس الوقت (12 شهراً)</div>
+          <div class="price">6,900 <small>دج</small></div>
+          <ul>
+            <li>تشغيل على جهازين معاً</li>
+            <li>تلفاز + هاتف أو تلفازين</li>
+            <li>جميع باقات VIP والأفلام</li>
+            <li>أعلى أولوية في الاستقرار</li>
+          </ul>
+          <a class="btn btn-glass" href="./support.html">طلب الاشتراك</a>
+        </div>
+      </div>
+
+      <div class="pay-note">
+        طرق الدفع المتوفرة في الجزائر: <strong>BaridiMob • CCP</strong> — التفعيل فوري بعد تأكيد الطلب.
+        <br />
+        <span class="promo-pill">كود الخصم: Tifou10 (خصم 5%)</span>
       </div>
     </div>
   </section>
@@ -518,7 +617,7 @@
   <section id="features" class="alt">
     <div class="container">
       <div class="sec-head">
-        <h2>لماذا يختار المشتركون TifouUU -ipt'dz؟</h2>
+        <h2>لماذا TifouUU -ipt'dz؟</h2>
         <p>بنية تقنية متكاملة مصمّمة لتقديم استقرار حقيقي وقت المباريات الكبرى.</p>
       </div>
 
@@ -528,12 +627,12 @@
           <p>تبديل تلقائي ذكي بين السيرفرات البديلة فور حدوث أي ضغط على المصدر الأساسي.</p>
         </div>
         <div class="feat">
-          <h3>صوت وصورة نقيّان عبر LibVLC</h3>
-          <p>دعم كامل لترميزات الصوت والصورة (H.264 / HEVC / AC-3 / AAC) على التلفاز والهاتف.</p>
+          <h3>محرك مباريات اليوم المباشرة</h3>
+          <p>متابعة نتائج المباريات المباشرة والقادمة بشعارات الأندية والانتقال مباشرة للقناة الناقلة.</p>
         </div>
         <div class="feat">
-          <h3>نظام حماية متكامل بالأكواد</h3>
-          <p>كل اشتراك محمي بكود مشفّر ومربوط بجهازك لضمان عدم تسريب الحسابات واستقرار الخادم.</p>
+          <h3>صوت وصورة نقيّان عبر LibVLC</h3>
+          <p>دعم كامل لترميزات الصوت والصورة (H.264 / HEVC / AC-3 / AAC) على التلفاز والهاتف.</p>
         </div>
         <div class="feat">
           <h3>تجربة مجانية 7 أيام</h3>
@@ -551,11 +650,11 @@
       <div class="faq-list">
         <details>
           <summary>كيف أبدأ بالتجربة المجانية لمدة 7 أيام؟</summary>
-          <p>حمّل النسخة المناسبة لجهازك من قسم التحميل أعلاه، ثم اضغط على زر طلب كود التجربة المجانية داخل التطبيق أو تواصل معنا عبر ClickStore DZ لتستلم كودك فوراً.</p>
+          <p>حمّل النسخة المناسبة لجهازك من قسم التحميل أعلاه، ثم اضغط على زر طلب كود التجربة المجانية داخل التطبيق أو تواصل معنا عبر صفحة الدعم الفني لتستلم كودك فوراً.</p>
         </details>
         <details>
           <summary>ما الفرق بين التجربة المجانية والاشتراك الشهري VIP؟</summary>
-          <p>التجربة المجانية تتيح 10 قنوات تجريبية لاختبار التطبيق لمدة 7 أيام. عند تفعيل الاشتراك الشهري (590 دج) أو السنوي، تُفتح جميع الباقات العالمية الكبرى (+10,000 قناة) ومكتبة الأفلام والمسلسلات.</p>
+          <p>التجربة المجانية تتيح قنوات تجريبية لاختبار التطبيق لمدة 7 أيام. عند تفعيل الاشتراك الشهري (590 دج) أو السنوي، تُفتح جميع الباقات العالمية الكبرى (+10,000 قناة) ومكتبة الأفلام والمسلسلات.</p>
         </details>
         <details>
           <summary>هل يمكن تشغيل نفس الكود على التلفاز والهاتف معاً؟</summary>
@@ -568,13 +667,12 @@
   <footer>
     <div class="container">
       <div class="footer-links">
+        <a href="#download">التحميل v3.9</a>
         <a href="#pricing">الباقات</a>
-        <a href="#download">التحميل</a>
         <a href="./support.html">الدعم الفني</a>
         <a href="./privacy.html">سياسة الخصوصية</a>
-        <a href="https://clickstore-dz.web.app/" target="_blank" rel="noopener">ClickStore DZ</a>
       </div>
-      <div>© 2026 TifouUU -ipt'dz — جميع الحقوق محفوظة لمتجر ClickStore DZ</div>
+      <div>© 2026 TifouUU -ipt'dz — جميع الحقوق محفوظة</div>
     </div>
   </footer>
 </body>
