@@ -1,7 +1,7 @@
 ﻿{
-  "version": "4.4",
+  "version": "4.5",
   "minVersion": "3.6",
   "tvApkUrl": "https://hsushdbdidiw-gif.github.io/tifouuu-iptdz-downloads/TifouUU-TV.apk",
   "mobileApkUrl": "https://hsushdbdidiw-gif.github.io/tifouuu-iptdz-downloads/TifouUU-iptdz.apk",
-  "notesAr": "الإصدار v4.4 — مباريات اليوم بشعارات كبيرة واحدة تحت الأخرى وواجهة سلسة."
+  "notesAr": "الإصدار v4.5 — توحيد لوحة الأدمن، تبديل تلقائي سريع للسيرفرات (Auto-Failover)، تشخيص مباشر للبث وإصلاح إشعار التحديث."
 }
