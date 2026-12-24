@@ -502,6 +502,72 @@
       .nav-links { display: none; }
       .pricing-grid, .feat-grid, .cat-grid { grid-template-columns: 1fr; }
     }
+
+    /* Currency Switcher & Payment Modal */
+    .cur-switch {
+      display: inline-flex;
+      gap: 6px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 999px;
+      margin-top: 14px;
+    }
+    .cur-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cur-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .pay-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 12, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .pay-modal-backdrop.open { display: flex; }
+    .pay-modal {
+      background: #111724;
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+    }
+    .pay-modal h3 { margin: 0 0 6px; font-size: 20px; font-weight: 900; }
+    .pay-modal p { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+    .pay-methods { display: grid; gap: 10px; margin-bottom: 16px; }
+    .pay-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .pay-option:hover { border-color: var(--cyan); background: rgba(6,182,212,0.1); }
+    .pay-option small { color: var(--muted); font-weight: 700; font-size: 12px; }
   </style>
 </head>
 <body>
@@ -664,65 +730,70 @@
       <div class="sec-head">
         <h2>باقات الاشتراك TifouUU VIP</h2>
         <p>اختر الباقة المناسبة لك واستمتع بفتح جميع الباقات العالمية الكبرى والقنوات الرياضية ومكتبة الأفلام فوراً.</p>
+        <div class="cur-switch" role="group" aria-label="اختيار العملة">
+          <button class="cur-btn active" onclick="setCurrency('DZD', this)">🇩🇿 دج (DZD)</button>
+          <button class="cur-btn" onclick="setCurrency('USD', this)">🇺🇸 دولار ($)</button>
+          <button class="cur-btn" onclick="setCurrency('EUR', this)">🇪🇺 يورو (€)</button>
+        </div>
       </div>
 
       <div class="pricing-grid">
         <div class="plan">
           <h3>اشتراك شهري</h3>
           <div class="plan-sub">صالح لمدة 30 يوماً</div>
-          <div class="price">590 <small>دج</small></div>
+          <div class="price" data-dzd="590 <small>دج</small>" data-usd="$4.99 <small>USD</small>" data-eur="€4.50 <small>EUR</small>">590 <small>دج</small></div>
           <ul>
             <li>أكثر من 10,000 قناة HD و 4K</li>
             <li>القنوات الرياضية الكبرى</li>
             <li>مكتبة الأفلام والمسلسلات</li>
             <li>جهاز واحد (تلفاز أو هاتف)</li>
           </ul>
-          <a class="btn btn-glass" href="./support.html">طلب الاشتراك</a>
+          <button class="btn btn-glass" onclick="openCheckout('اشتراك شهري', this)">شراء الاشتراك</button>
         </div>
 
         <div class="plan">
           <h3>اشتراك 3 أشهر</h3>
           <div class="plan-sub">صالح لمدة 90 يوماً</div>
-          <div class="price">1,590 <small>دج</small></div>
+          <div class="price" data-dzd="1,590 <small>دج</small>" data-usd="$11.99 <small>USD</small>" data-eur="€10.99 <small>EUR</small>">1,590 <small>دج</small></div>
           <ul>
             <li>أكثر من 10,000 قناة HD و 4K</li>
             <li>ثبات عالٍ وقت المباريات</li>
             <li>تبديل تلقائي للسيرفرات</li>
             <li>دعم فني متواصل</li>
           </ul>
-          <a class="btn btn-glass" href="./support.html">طلب الاشتراك</a>
+          <button class="btn btn-glass" onclick="openCheckout('اشتراك 3 أشهر', this)">شراء الاشتراك</button>
         </div>
 
         <div class="plan featured">
           <div class="plan-badge">الأكثر طلباً</div>
           <h3>اشتراك سنوي VIP</h3>
           <div class="plan-sub">صالح لمدة 12 شهراً</div>
-          <div class="price">2,590 <small>دج</small></div>
+          <div class="price" data-dzd="2,590 <small>دج</small>" data-usd="$19.99 <small>USD</small>" data-eur="€18.50 <small>EUR</small>">2,590 <small>دج</small></div>
           <ul>
             <li>فتح كامل جميع الباقات العالمية</li>
             <li>أولوية على سيرفرات VIP السريعة</li>
             <li>تحديثات تلقائية للقنوات والأفلام</li>
             <li>دعم فني مباشر</li>
           </ul>
-          <a class="btn btn-primary" href="./support.html">اشترك الآن</a>
+          <button class="btn btn-primary" onclick="openCheckout('اشتراك سنوي VIP', this)">اشترك الآن</button>
         </div>
 
         <div class="plan">
           <h3>باقة العائلة السنوية</h3>
           <div class="plan-sub">جهازان في نفس الوقت (12 شهراً)</div>
-          <div class="price">3,590 <small>دج</small></div>
+          <div class="price" data-dzd="3,590 <small>دج</small>" data-usd="$27.99 <small>USD</small>" data-eur="€25.99 <small>EUR</small>">3,590 <small>دج</small></div>
           <ul>
             <li>تشغيل على جهازين معاً</li>
             <li>تلفاز + هاتف أو تلفازين</li>
             <li>جميع باقات VIP والأفلام</li>
             <li>أعلى أولوية في الاستقرار</li>
           </ul>
-          <a class="btn btn-glass" href="./support.html">طلب الاشتراك</a>
+          <button class="btn btn-glass" onclick="openCheckout('باقة العائلة السنوية', this)">شراء الاشتراك</button>
         </div>
       </div>
 
       <div class="pay-note">
-        طرق الدفع المتوفرة في الجزائر: <strong>BaridiMob • CCP</strong> — التفعيل فوري بعد تأكيد الطلب.
+        طرق الدفع المدعومة: <strong>Visa / Mastercard • PayPal • USDT / Binance Pay • BaridiMob / CCP</strong> — التفعيل فوري بعد تأكيد الدفع.
         <br />
         <span class="promo-pill">كود الخصم: Tifou10 (خصم 5%)</span>
       </div>
@@ -790,5 +861,58 @@
       <div>© 2026 TifouUU -ipt'dz — جميع الحقوق محفوظة</div>
     </div>
   </footer>
+  <!-- Checkout Modal -->
+  <div id="pay-modal" class="pay-modal-backdrop" onclick="if(event.target===this) closeCheckout()">
+    <div class="pay-modal">
+      <h3 id="modal-plan-title">إتمام الشراء</h3>
+      <p id="modal-plan-sub">اختر وسيلة الدفع المفضلة لديك لإكمال الطلب واستلام كود التفعيل فوراً:</p>
+      <div class="pay-methods" id="modal-methods"></div>
+      <button class="btn btn-glass" style="width:100%;" onclick="closeCheckout()">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    let currentCurrency = 'DZD';
+    const WA_PHONE = '213559545519';
+
+    function setCurrency(cur, btn) {
+      currentCurrency = cur;
+      document.querySelectorAll('.cur-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const attr = 'data-' + cur.toLowerCase();
+      document.querySelectorAll('.price').forEach(el => {
+        const val = el.getAttribute(attr);
+        if (val) el.innerHTML = val;
+      });
+    }
+
+    function openCheckout(planName, btn) {
+      const priceText = btn.closest('.plan').querySelector('.price').innerText.trim();
+      document.getElementById('modal-plan-title').textContent = `${planName} — ${priceText}`;
+      const methods = [
+        { label: '💳 بطاقة Visa / Mastercard', sub: 'الدفع الدولي ($ / €)', key: 'Visa / Mastercard' },
+        { label: '🅿️ باي بال (PayPal)', sub: 'تحويل فوري ($ / €)', key: 'PayPal' },
+        { label: '🪙 عملات رقمية (USDT TRC20 / Binance Pay)', sub: 'بدون عمولات بنكية', key: 'USDT / Binance Pay' },
+        { label: '🇩🇿 بريدي موب / CCP (الجزائر)', sub: 'تفعيل محلي فوري', key: 'BaridiMob / CCP' }
+      ];
+      const box = document.getElementById('modal-methods');
+      box.innerHTML = '';
+      methods.forEach(m => {
+        const msg = encodeURIComponent(`مرحباً، أريد شراء: ${planName} (${priceText})\nوسيلة الدفع المختارة: ${m.key}`);
+        const a = document.createElement('a');
+        a.className = 'pay-option';
+        a.href = `https://wa.me/${WA_PHONE}?text=${msg}`;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.innerHTML = `<span>${m.label}</span><small>${m.sub}</small>`;
+        box.appendChild(a);
+      });
+      document.getElementById('pay-modal').classList.add('open');
+    }
+
+    function closeCheckout() {
+      document.getElementById('pay-modal').classList.remove('open');
+    }
+  </script>
 </body>
 </html>
