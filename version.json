@@ -1,7 +1,7 @@
-﻿{
-  "version": "4.5",
+{
+  "version": "4.6",
   "minVersion": "3.6",
   "tvApkUrl": "https://hsushdbdidiw-gif.github.io/tifouuu-iptdz-downloads/TifouUU-TV.apk",
   "mobileApkUrl": "https://hsushdbdidiw-gif.github.io/tifouuu-iptdz-downloads/TifouUU-iptdz.apk",
-  "notesAr": "الإصدار v4.5 — توحيد لوحة الأدمن، تبديل تلقائي سريع للسيرفرات (Auto-Failover)، تشخيص مباشر للبث وإصلاح إشعار التحديث."
+  "notesAr": "الإصدار v4.6 — نسخة تلفاز موحدة (32-bit + 64-bit) لحل خطأ عدم التثبيت، مهلة 25 ثانية لسيرفر VIP، وحجب الروابط المعطّلة."
 }
